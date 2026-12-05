@@ -1,5 +1,6 @@
 // 已確認的服務範圍、產品用途與試驗紀錄。新增成效數據前須先核對檢測資料。
 const detailPages = {
+    yongda: { key: 'yongda', label: '台中永達廢水工程案例', title: '台中工業廢水處理工程案例｜永達工業研磨', sub: '鎳鉻電鍍與化學拋光製程', icon: 'factory', file: 'taichung-yongda-wastewater.html' },
     mc2: { key: 'mc2', label: 'MC2 金屬捕集劑', title: 'MC2 金屬捕集劑｜重金屬廢水處理評估', sub: '產品用途與水樣評估', icon: 'flask-conical', file: 'mc2-metal-capture.html' },
     nickel: { key: 'nickel', label: '化學鎳廢液案例', title: '化學鎳廢液處理｜MC2 金屬捕集試驗', sub: '廢水處理試驗紀錄', icon: 'flask-conical', file: 'chemical-nickel-treatment.html', variant: 'nickel' },
     zinc: { key: 'zinc', label: '鋅鎳合金鍍液案例', title: '鋅鎳合金鍍液處理｜破螯合與金屬捕集', sub: '廢水處理試驗紀錄', icon: 'flask-conical', file: 'zinc-nickel-treatment.html', variant: 'zinc' },
@@ -83,3 +84,18 @@ const CaseDetailPage = ({ variant, onContact }) => {
         <KnowledgeLinks exclude={variant} heading="延伸閱讀：產品與其他案例" />
     </article>;
 };
+
+
+const YongdaProjectPage = ({ onContact }) => <article className="space-y-10 md:space-y-14">
+    <section className="grid lg:grid-cols-2 gap-8 items-start">
+        <div><p className="text-base md:text-lg text-steel leading-relaxed mb-6">台灣雷德斯在台中的永達工業研磨有限公司，提供鍍鎳鉻及化學拋光製程廢水處理工程。本案例從手工具製程的廢水來源出發，介紹工業廢水處理需要一併考量的金屬污染物與水質項目。</p>
+        <dl className="rounded-xl bg-white border border-steel/20 divide-y divide-steel/15">{[['工程業主', '永達工業研磨有限公司'], ['工程地區', '台中市'], ['產業製程', '手工具鎳鉻電鍍、化學拋光'], ['工程主題', '工業廢水處理系統']].map(([label,value]) => <div key={label} className="p-4 grid grid-cols-[6rem_1fr] gap-3"><dt className="text-steel text-sm">{label}</dt><dd className="text-base text-ink-text font-medium">{value}</dd></div>)}</dl>
+        <button type="button" onClick={onContact} className="mt-6 bg-clarity text-white rounded-lg px-5 py-3 text-base font-semibold">諮詢類似製程的廢水處理需求</button></div>
+        <figure className="rounded-xl overflow-hidden bg-white border border-steel/20"><img src="./assets/image-7688a01bd7c3.webp" width="1024" height="768" decoding="async" alt="台中永達工業研磨廢水處理工程現場，槽體、管路與操作平台配置" className="w-full h-auto" /><figcaption className="p-5 text-sm text-steel leading-relaxed">永達工業研磨有限公司｜台中廢水處理工程現場。照片呈現槽體、管路及操作平台配置。</figcaption></figure>
+    </section>
+    <section><h2 className="font-serif text-2xl md:text-3xl font-bold mb-5">工程背景：不同製程的廢水，需要一起考量</h2><div className="grid md:grid-cols-2 gap-5">{[['前段化學拋光', '依既有工程資料，前段涉及氟、氨氮及雙氧水等水質項目，評估時需了解原水來源與各製程的排水情形。'], ['後段鎳鉻電鍍', '後段為鍍鎳鉻製程，廢水處理需關注鎳、鉻等金屬，並與 COD、氟、硝酸鹽氮等項目一起評估。']].map(([title,text]) => <div key={title} className="rounded-xl bg-white border border-steel/15 p-6"><h3 className="text-lg font-semibold mb-3">{title}</h3><p className="text-base text-steel leading-relaxed">{text}</p></div>)}</div></section>
+    <section className="rounded-xl bg-ink text-mist p-6 md:p-10"><h2 className="font-serif text-2xl md:text-3xl font-bold mb-5">處理方案：以製程與水質銜接現場系統</h2><p className="text-base text-mist/85 leading-relaxed mb-6">本案例的工程範圍為鍍鎳鉻及化學拋光製程廢水處理。對於相似工廠，應先釐清各股廢水的成分、處理量及現有流程，再討論藥劑與設備的配合，不能只依單一污染物或現場照片選定方案。</p><ul className="list-disc pl-5 space-y-3 text-base text-mist/85 leading-relaxed"><li>了解前後段製程及廢水來源，整理原水與現有處理流程。</li><li>以檢測報告確認金屬與其他水質項目，評估藥劑搭配及處理條件。</li><li>對照現場槽體、管路與操作空間，討論系統改善的銜接方式。</li></ul></section>
+    <section><h2 className="font-serif text-2xl md:text-3xl font-bold mb-4">工程紀錄與後續評估</h2><p className="text-base text-steel leading-relaxed">現有工程資料列有 COD、鎳、鉻、氟及硝酸鹽氮等關注項目。本頁呈現工程背景與現場照片；未列出完整採樣條件、處理前後濃度及檢測報告，因此不以照片推算去除率或作為其他工廠的成效承諾。</p></section>
+    <section><h2 className="font-serif text-2xl md:text-3xl font-bold mb-5">相似需求，可以從這裡了解</h2><div className="grid md:grid-cols-3 gap-4">{[['台中工業廢水處理', '了解藥劑、水樣試驗與處理設備評估。', 'wastewater.html'], ['污泥脫水與乾燥設備', '若另有污泥減量需求，可了解設備評估方向。', 'sludge.html'], ['PLC 人機自動化', '若另有設備控制需求，可了解介面與警報整合。', 'automation.html']].map(([title,text,href]) => <a key={href} href={'./'+href} className="rounded-xl bg-white border border-steel/20 hover:border-clarity p-6 block"><h3 className="text-lg font-semibold text-clarity mb-3">{title}</h3><p className="text-base text-steel leading-relaxed">{text}</p></a>)}</div><p className="text-sm text-steel mt-4">上述連結為相關服務介紹，不代表本案例已使用其中所有產品或設備。</p></section>
+    <ServiceArea compact /><AssessmentPanel onContact={onContact} />
+</article>;

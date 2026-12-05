@@ -4,9 +4,9 @@
 
 - `src/app.jsx`：共用頁面、原有產品、案例資料、照片順序與表單互動。
 - `src/service-content.jsx`：服務地區、服務評估流程、常見問題、MC2 及三個獨立案例頁。
-- `seo.config.cjs`：八頁的搜尋標題、摘要、正式網址與服務名稱。
+- `seo.config.cjs`：九頁的搜尋標題、摘要、正式網址與服務名稱。
 - `src/page-template.html`：HTML 外框與載入資源。
-- 首次執行 `npm ci`，修改後執行 `npm run build`。將來源、八個 HTML、sitemap.xml、assets/app.js、assets/styles.css 一起提交。建置會預先輸出各頁內容，供搜尋引擎與未執行 JavaScript 的讀者閱讀。
+- 首次執行 `npm ci`，修改後執行 `npm run build`。將來源、九個 HTML、sitemap.xml、assets/app.js、assets/styles.css 一起提交。建置會預先輸出各頁內容，供搜尋引擎與未執行 JavaScript 的讀者閱讀。
 
 ## 正式網址
 
@@ -14,6 +14,7 @@
 - https://trtenv.com/wastewater.html
 - https://trtenv.com/sludge.html
 - https://trtenv.com/automation.html
+- https://trtenv.com/taichung-yongda-wastewater.html
 - https://trtenv.com/mc2-metal-capture.html
 - https://trtenv.com/chemical-nickel-treatment.html
 - https://trtenv.com/zinc-nickel-treatment.html
@@ -32,3 +33,7 @@ Google 商家檔案需由公司帳戶管理，填寫真實營業資料、電話�
 ## 內容原則
 
 自然使用「工業廢水處理」「污泥處理」「MC2 金屬捕集劑」及服務地區，不堆疊關鍵字。新增案例應核對原水、反應順序、藥劑與照片。沉澱外觀不能代替水質檢測；去除率、排放達標、客戶地點與節省費用需有資料才能刊登。保留既有試驗照片順序，含氰案例不補寫未提供的藥劑名稱、用量或 pH 目標。
+
+## 永達工程案例
+
+獨立頁使用既有業主、台中所在地、製程及現場照片。首頁卡片直接連至完整頁，廢水與相關頁提供內部連結。現場照片不能據以認定設備型號；未公開完整檢測資料時不補寫去除率或達標承諾。

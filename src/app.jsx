@@ -555,11 +555,11 @@
             const cases = [
                 {
                     company: "永達工業研磨有限公司",
-                    title: "鍍鎳鉻及化拋製程廢水處理",
+                    title: "台中工業廢水處理｜鍍鎳鉻及化學拋光工程",
                     industry: "台灣・臺中",
                     site: "工程地區：臺灣 臺中",
                     badges: ["鎳鉻電鍍", "化學拋光", "氟", "氨氮", "硝酸鹽氮", "純水"],
-                    shortOutcome: "運轉超過 20 年、每日 24 小時，穩定控制排水各項指標",
+                    shortOutcome: "台中手工具鎳鉻電鍍與化學拋光製程，整合評估金屬及多項水質處理需求。",
                     desc: "前段化學拋光含氟、氨氮、雙氧水等，後段為鍍鎳鉻製程，運轉超過20年，每日24小時，穩定控制排水中的COD、鎳、鉻、氟、硝酸鹽氮等。",
                     owner: "永達工業研磨有限公司",
                     process: "台中大型手工具鎳鉻電鍍",
@@ -808,9 +808,9 @@
                             <div className="w-16 h-[3px] mx-auto mb-10" style={{ background: 'linear-gradient(90deg,#B07A3E,#4FC3AC)' }}></div>
                             <div className="grid md:grid-cols-2 gap-6">
                                 {cases.map((c, idx) => (
-                                    <button key={idx} onClick={() => setSelectedCase(c)} className="text-left bg-white transition-shadow group flex flex-col rounded-xl overflow-hidden shadow-[0_10px_30px_-14px_rgba(16,32,31,0.25)] hover:shadow-[0_16px_40px_-14px_rgba(16,32,31,0.32)]">
+                                    <a key={idx} href={idx === 0 ? './taichung-yongda-wastewater.html' : '#實績案例'} onClick={idx === 0 ? undefined : (event) => { event.preventDefault(); setSelectedCase(c); }} className="text-left bg-white transition-shadow group flex flex-col rounded-xl overflow-hidden shadow-[0_10px_30px_-14px_rgba(16,32,31,0.25)] hover:shadow-[0_16px_40px_-14px_rgba(16,32,31,0.32)]">
                                         <div className="h-56 overflow-hidden">
-                                            <img loading="lazy" decoding="async" src={c.imgUrl} alt={c.company} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                            <img loading="lazy" decoding="async" src={c.imgUrl} alt={idx === 0 ? '台中永達工業研磨廢水處理工程現場，槽體、管路與操作平台配置' : c.company} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                         </div>
                                         <div className="p-8 flex flex-col flex-grow">
                                             <div className="flex items-start justify-between mb-5">
@@ -823,9 +823,9 @@
                                                 {c.badges.map((b, i) => (<span key={i} className="text-[11px] font-mono text-steel border border-steel/30 px-2 py-1">{b}</span>))}
                                             </div>
                                             <p className="text-base text-ink-text/80 font-light leading-relaxed mb-6 flex-grow">{c.shortOutcome}</p>
-                                            <span className="text-sm font-mono font-medium text-clarity group-hover:underline">查看完整案例 →</span>
+                                            <span className="text-sm font-mono font-medium text-clarity group-hover:underline">查看完整案例</span>
                                         </div>
-                                    </button>
+                                    </a>
                                 ))}
                             </div>
                         </div>
@@ -964,6 +964,11 @@
                                             <h1 className="font-serif text-3xl md:text-4xl font-bold text-ink-text mb-8">{{ wastewater: '工業廢水處理藥劑與設備', sludge: '污泥減量與脫水處理設備', automation: '廢水處理人機介面與 PLC 自動化整合' }[activePage] || detailPages[activePage]?.title}</h1>
 
                                             {['wastewater', 'sludge'].includes(activePage) && <ServiceOverview kind={activePage} />}
+                                            {activePage === 'yongda' && <YongdaProjectPage onContact={() => {
+                                                setFormSubmitted(false);
+                                                setFormData(previous => ({ ...previous, waterType: '台中工業廢水處理｜鎳鉻電鍍與化學拋光工程諮詢', product: '', needType: '設備報價諮詢' }));
+                                                goToContactSection();
+                                            }} />}
                                             {activePage === 'mc2' && <MC2Page onContact={() => {
                                                 setFormSubmitted(false);
                                                 setFormData(previous => ({ ...previous, product: 'MC2 金屬捕集劑', waterType: '重金屬廢水處理評估', needType: '索取藥劑樣品' }));
